@@ -1,130 +1,233 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  Check,
+  CircleDashed,
+  FileSearch2,
+  Gauge,
+  Plus,
+  Quote,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Separator } from "@/components/ui/separator";
+
+const faqItems = [
+  "How does RAG improve resume shortlisting accuracy?",
+  "Can I use custom job descriptions for each role?",
+  "Which file formats are supported in upload workflow?",
+  "How are candidate scores and recommendations generated?",
+  "Does the system provide explainable evidence for each score?",
+  "Can this be integrated with my existing recruitment process?",
+];
+
+const shortlistPreview = [
+  { name: "Candidate A", score: 94 },
+  { name: "Candidate B", score: 91 },
+  { name: "Candidate C", score: 88 },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center w-full">
-      {/* Hero Section */}
-      <section className="w-full relative flex flex-col items-center justify-center pt-40 pb-24 px-4 text-center overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[400px] bg-[#0078D4]/[0.15] rounded-full blur-[100px] -z-10 pointer-events-none"></div>
-        <h1 className="text-5xl md:text-7xl font-semibold tracking-tight mb-6 max-w-4xl mx-auto animate-fade-in-up" style={{ animationDelay: '100ms' }}>
-          AI Based Resume <br className="hidden md:block"/>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0078D4] to-[#00b4d8]">
-            Screening Assistant.
-          </span>
-        </h1>
-        <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-10 animate-fade-in-up font-light" style={{ animationDelay: '200ms' }}>
-          An intelligent recruitment tool leveraging advancements in NLP and Generative AI to automate and enhance the hiring process using a RAG framework.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up justify-center" style={{ animationDelay: '300ms' }}>
-          <Link href="/upload" className="px-8 py-3.5 bg-[#0078D4] hover:bg-[#006cc0] text-white rounded-lg font-medium transition-all shadow-[0_0_20px_rgba(0,120,212,0.3)] hover:shadow-[0_0_30px_rgba(0,120,212,0.5)]">
-            Upload Resume
-          </Link>
-          <a href="#architecture" className="px-8 py-3.5 bg-transparent hover:bg-[#0078D4]/10 text-white border border-[#0078D4]/30 rounded-lg font-medium transition-all">
-            Explore Details
-          </a>
-        </div>
-      </section>
+    <div className="relative w-full overflow-hidden pb-6">
+      <div className="pointer-events-none absolute left-1/2 top-[-140px] h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-200/45 via-sky-200/40 to-blue-200/45 blur-3xl dark:from-indigo-500/8 dark:via-sky-500/7 dark:to-blue-500/8" />
 
-      {/* Innovative Features Section */}
-      <section id="features" className="w-full max-w-6xl mx-auto px-4 py-20 border-t border-white/5">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-4">Innovative Components</h2>
-          <p className="text-gray-400 max-w-2xl mx-auto font-light">Groundbreaking retrieval and generation techniques engineered for precision.</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="p-8 rounded-xl border border-white/5 bg-[#0a0a0a]/50 backdrop-blur-sm hover:bg-[#111] hover:border-white/10 transition-all duration-300 group">
-            <h3 className="text-xl font-semibold mb-3 text-white">RAG Fusion & RRF</h3>
-            <p className="text-gray-500 text-sm leading-relaxed font-light">Breaks down complex job queries into 3-4 focused sub-queries using the LLM. Merges results using Reciprocal Rank Fusion, ensuring complete coverage of multi-faceted job descriptions.</p>
-          </div>
-          <div className="p-8 rounded-xl border border-white/5 bg-[#0a0a0a]/50 backdrop-blur-sm hover:bg-[#111] hover:border-white/10 transition-all duration-300 group">
-            <h3 className="text-xl font-semibold mb-3 text-white">Small-to-Big Retrieval</h3>
-            <p className="text-gray-500 text-sm leading-relaxed font-light">Uses compact 1024-character text chunks for high precision in matching, while passing the full resume document to the LLM for a holistic evaluation.</p>
-          </div>
-          <div className="p-8 rounded-xl border border-white/5 bg-[#0a0a0a]/50 backdrop-blur-sm hover:bg-[#111] hover:border-white/10 transition-all duration-300 group">
-            <h3 className="text-xl font-semibold mb-3 text-white">Context-Grounded GPT-4</h3>
-            <p className="text-gray-500 text-sm leading-relaxed font-light">Engineered to prevent hallucination. Evaluates candidates strictly on provided resume content natively, ensuring recruiter-grade reliability (Temperature = 0.1).</p>
-          </div>
-        </div>
-      </section>
+      <section className="container-shell relative pt-10 sm:pt-14">
+        <div className="mx-auto max-w-3xl text-center animate-rise-up">
+          <h1 className="hero-headline text-4xl text-slate-900 sm:text-5xl lg:text-6xl dark:text-slate-100">
+            Evaluate Resumes in Days,
+            <span className="hero-accent block bg-gradient-to-r from-sky-600 via-cyan-600 to-blue-600 bg-clip-text text-transparent dark:from-sky-300 dark:via-cyan-300 dark:to-blue-300">
+              Not Weeks.
+            </span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-base text-slate-600 sm:text-lg dark:text-slate-300">
+            A RAG-powered LLM workflow that analyzes job descriptions, retrieves the most relevant candidates, and generates evidence-backed shortlist recommendations.
+          </p>
 
-      {/* System Architecture Section */}
-      <section id="architecture" className="w-full max-w-6xl mx-auto px-4 py-20 border-t border-white/5">
-        <div className="flex flex-col md:flex-row gap-16 items-center">
-          <div className="w-full md:w-1/2">
-            <h2 className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-6">System Architecture</h2>
-            <p className="text-gray-400 font-light mb-6 leading-relaxed">
-              Our system is structured as a multi-stage AI pipeline designed for scale and accuracy. It handles everything from unstructured document parsing to dense semantic retrieval.
-            </p>
-            <ul className="space-y-4">
-              {[
-                "Resume Ingestion & Preprocessing (PDF, DOCX, TXT)",
-                "Embedding Generation & Vector Indexing (MiniLM-L6-v2)",
-                "Job Description Analysis & Sub-Query Decomposition",
-                "Semantic Retrieval using FAISS Vector Database",
-                "RAG Fusion with Reciprocal Rank Fusion (RRF) Re-Ranking",
-                "LLM-Based Candidate Assessment & Report Generation",
-                "Recruiter Dashboard Frontend Interface"
-              ].map((item, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-gray-300 text-sm font-light">
-                  <div className="w-5 h-5 mt-0.5 rounded-full border border-white/20 flex items-center justify-center bg-white/5 text-white/70 text-xs shrink-0">{idx + 1}</div>
-                  {item}
-                </li>
-              ))}
-            </ul>
+          <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <Button size="lg" className="w-full sm:w-auto" asChild>
+              <Link href="/upload" className="group">
+                Start Screening
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Button>
+            <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
+              <Link href="#features">Explore Workflow</Link>
+            </Button>
           </div>
-          <div className="w-full md:w-1/2">
-            <div className="aspect-square md:aspect-auto md:h-[400px] w-full bg-gradient-to-tr from-[#111] to-[#0a0a0a] rounded-2xl border border-white/10 flex items-center justify-center relative overflow-hidden group">
-               <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-              <div className="relative text-center p-8">
-                <div className="text-5xl mb-4">⚙️</div>
-                <h3 className="text-xl font-semibold text-white mb-2">Multi-Stage AI Pipeline</h3>
-                <p className="text-sm text-gray-500 font-light">Connecting advanced transformers with high-dimensional vector search.</p>
+        </div>
+
+        <Card className="relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-[28px]">
+          <CardHeader className="border-b border-[hsl(var(--border))] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <CardTitle className="text-lg text-slate-900 dark:text-slate-100">Resume Screening Workspace</CardTitle>
+              <Badge variant="secondary">Live Demo Snapshot</Badge>
+            </div>
+            <CardDescription>
+              Structured from input to shortlist: Job Description to Resume Retrieval to LLM Evaluation.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent className="grid gap-4 p-4 sm:grid-cols-3 sm:p-6">
+            <div className="panel-soft p-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Job Description</p>
+              <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
+                Looking for Python + NLP + FastAPI experience with strong system design fundamentals.
+              </p>
+            </div>
+
+            <div className="panel-soft p-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Resume Retrieval</p>
+              <div className="mt-3 space-y-3">
+                <div>
+                  <div className="mb-1 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+                    <span>Semantic match</span>
+                    <span>91%</span>
+                  </div>
+                  <Progress value={91} />
+                </div>
+                <div>
+                  <div className="mb-1 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+                    <span>Skill overlap</span>
+                    <span>84%</span>
+                  </div>
+                  <Progress value={84} indicatorClassName="bg-emerald-500" />
+                </div>
               </div>
             </div>
+
+            <div className="panel-soft p-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Shortlist Output</p>
+              <div className="mt-3 space-y-2.5">
+                {shortlistPreview.map((candidate) => (
+                  <div key={candidate.name} className="panel-strong flex items-center justify-between px-3 py-2.5 text-sm">
+                    <span className="font-medium text-slate-700 dark:text-slate-200">{candidate.name}</span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300">
+                      <Check className="h-3 w-3" />
+                      Match {candidate.score}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+
+      <section className="container-shell py-16">
+        <div className="mx-auto max-w-2xl text-center">
+          <Quote className="mx-auto h-6 w-6 text-slate-500" />
+          <p className="mt-4 text-xl font-medium text-slate-700 dark:text-slate-200">The first step of great hiring is finding the right signal in the noise.</p>
+          <p className="mt-2 text-xs uppercase tracking-[0.14em] text-slate-500">Recruitment Intelligence Principle</p>
+        </div>
+      </section>
+
+      <section id="features" className="container-shell py-6 sm:py-10">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="hero-headline text-3xl text-slate-900 sm:text-4xl dark:text-slate-100">Designed for modern high-volume hiring teams</h2>
+          <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">A premium screening experience centered on speed, clarity, and explainability.</p>
+        </div>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <Card className="overflow-hidden rounded-3xl">
+            <CardHeader>
+              <CardTitle className="text-2xl">Screen resumes in hours, not weeks</CardTitle>
+              <CardDescription>Fewer manual steps, clearer rationale, faster shortlist decisions.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="panel-soft p-4">
+                <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                  <Badge variant="secondary">JD Analysis</Badge>
+                  <Badge variant="secondary">Vector Retrieval</Badge>
+                  <Badge variant="secondary">LLM Scoring</Badge>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div className="panel-strong px-3 py-3">
+                    <FileSearch2 className="h-4 w-4 text-sky-600" />
+                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.13em] text-slate-500">Input Understanding</p>
+                    <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">Break role requirements into retrieval-ready prompts.</p>
+                  </div>
+                  <div className="panel-strong px-3 py-3">
+                    <CircleDashed className="h-4 w-4 text-indigo-600" />
+                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.13em] text-slate-500">Candidate Matching</p>
+                    <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">Retrieve relevant profiles from large resume datasets.</p>
+                  </div>
+                  <div className="panel-strong px-3 py-3">
+                    <Gauge className="h-4 w-4 text-emerald-600" />
+                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.13em] text-slate-500">Explainable Scores</p>
+                    <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">Generate rationale-backed ranking for recruiters.</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="grid gap-4">
+            <Card className="rounded-3xl">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <ShieldCheck className="h-4 w-4 text-sky-600" />
+                  Problem Statement
+                </CardTitle>
+                <CardDescription>
+                  Build a RAG-based application using LLMs to shortlist resumes according to job description relevance.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            <Card className="rounded-3xl">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <Sparkles className="h-4 w-4 text-emerald-600" />
+                  Project Aim
+                </CardTitle>
+                <CardDescription>
+                  Improve recruitment efficiency by retrieving and analyzing the most relevant resumes from large candidate pools.
+                </CardDescription>
+              </CardHeader>
+            </Card>
           </div>
         </div>
       </section>
 
-      {/* Tech Stack */}
-      <section id="tech-stack" className="w-full max-w-6xl mx-auto px-4 py-20 border-t border-white/5">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-4">Technology Stack & Specifications</h2>
-          <p className="text-gray-400 max-w-2xl mx-auto font-light">Built on leading open-source frameworks and foundation models.</p>
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            { label: "Language", value: "Python" },
-            { label: "LLM", value: "GPT-4" },
-            { label: "Embeddings", value: "all-MiniLM-L6-v2" },
-            { label: "Vector DB", value: "FAISS" },
-            { label: "Framework", value: "LangChain" },
-            { label: "Backend API", value: "FastAPI / Flask" },
-            { label: "UI Interface", value: "Streamlit / Next.js" },
-            { label: "Hardware Min", value: "8GB RAM PC" }
-          ].map((tech, i) => (
-            <div key={i} className="flex flex-col items-center justify-center p-6 border border-white/5 rounded-xl bg-white/[0.02]">
-              <span className="text-xl font-semibold text-white mb-1 whitespace-nowrap">{tech.value}</span>
-              <span className="text-[10px] text-gray-500 uppercase tracking-wider">{tech.label}</span>
-            </div>
-          ))}
+      <section className="container-shell py-14">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="hero-headline text-center text-3xl text-slate-900 sm:text-4xl dark:text-slate-100">Frequently Asked Questions</h2>
+          <div className="panel-soft mt-8">
+            {faqItems.map((item, index) => (
+              <div key={item}>
+                <div className="flex items-center justify-between px-4 py-4 sm:px-6">
+                  <p className="text-sm text-slate-700 dark:text-slate-300">{item}</p>
+                  <Plus className="h-4 w-4 text-slate-500" />
+                </div>
+                {index < faqItems.length - 1 && <Separator />}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-
-
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes fade-in-up {
-          0% { opacity: 0; transform: translateY(15px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in-up {
-          animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-          opacity: 0;
-        }
-      `}} />
+      <section className="container-shell py-16">
+        <Card className="rounded-3xl">
+          <CardContent className="flex flex-col items-center gap-4 px-6 py-12 text-center">
+            <h3 className="hero-headline text-3xl text-slate-900 sm:text-4xl dark:text-slate-100">Supercharge your resume screening workflow.</h3>
+            <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-300">Get role-aligned shortlists, score explanations, and a premium recruiter experience in one unified interface.</p>
+            <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+              <Button asChild>
+                <Link href="/upload">Start Screening</Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link href="#features">Explore Features</Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
     </div>
   );
 }
