@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sentence-transformers
+faiss-cpu
+streamlit
+pypdf
+python-docx
+openai
+langchain
+tiktoken
+faiss-cpu
+numpy
+datasets
