@@ -4,40 +4,23 @@ from app.retrieval.retriever import Retriever
 
 class RetrievalPipeline:
     def __init__(self):
-        # Initialize retriever class
         self.retriever = Retriever()
 
     def run(self, query, top_k=5):
         """
-        Run retrieval for a single query
-        Returns: list of (filename, distance)
+        Run retrieval for a single query.
+        Returns: list of retrieval dictionaries.
         """
-        results = self.retriever.retrieve(query, top_k=top_k)
-        
-        # Convert to dict format
-        output = []
-        for fname, dist in results:
-            output.append({"filename": fname, "distance": dist})
-        
-        return output
+        return self.retriever.retrieve(query, top_k=top_k)
 
     def run_multiple(self, queries, top_k=5):
         """
         Run retrieval for multiple subqueries.
-        Returns: {filename: [distances]}
+        Returns: {subquery: [retrieval_items]}
         """
         retrieved_dict = {}
 
         for q in queries:
-            results = self.run(q, top_k=top_k)
-
-            for r in results:
-                fname = r["filename"]
-                dist = r["distance"]
-
-                if fname not in retrieved_dict:
-                    retrieved_dict[fname] = []
-
-                retrieved_dict[fname].append(dist)
+            retrieved_dict[q] = self.run(q, top_k=top_k)
 
         return retrieved_dict

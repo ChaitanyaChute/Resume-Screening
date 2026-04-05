@@ -1,4 +1,3 @@
-
 from collections import defaultdict
 
 class RRF:
@@ -7,39 +6,70 @@ class RRF:
 
     def rerank(self, retrieved_dict):
         """
-        retrieved_dict: {resume_filename: [list of distances from each sub-query]}
-        Returns: list of (resume_filename, RRF_score) sorted by highest score
+        retrieved_dict: {subquery: [
+            {
+                "filename": str,
+                "score": float,
+                "text": str,
+                ...
+            }
+        ]}
+
+        Returns ranked list of dictionaries with RRF score and metadata.
         """
-        
-        resume_ranks = defaultdict(list)
+        aggregated = defaultdict(
+            lambda: {
+                "filename": "",
+                "text": "",
+                "rrf_score": 0.0,
+                "query_hits": [],
+                "best_similarity_score": None,
+            }
+        )
 
-        
-        for subquery_results in retrieved_dict.values():
-           
-            pass  
-        rrf_scores = {}
-        for resume, distances in retrieved_dict.items():
-            
-            ranks = [i+1 for i in range(len(distances))]
-            score = sum([1 / (self.k + r) for r in ranks])
-            rrf_scores[resume] = score
+        for query, subquery_results in retrieved_dict.items():
+            for rank, item in enumerate(subquery_results, start=1):
+                filename = item["filename"]
+                entry = aggregated[filename]
+                entry["filename"] = filename
+                entry["rrf_score"] += 1.0 / (self.k + rank)
+                entry["query_hits"].append(query)
 
-        
-        ranked_resumes = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
+                if not entry["text"]:
+                    entry["text"] = item.get("text", "")
+
+                item_score = float(item.get("score", 0.0))
+                best = entry["best_similarity_score"]
+                if best is None or item_score < best:
+                    entry["best_similarity_score"] = item_score
+
+        ranked_resumes = sorted(
+            aggregated.values(),
+            key=lambda x: (x["rrf_score"], -len(x["query_hits"])),
+            reverse=True,
+        )
+
+        for item in ranked_resumes:
+            item["query_hits"] = sorted(set(item["query_hits"]))
+
         return ranked_resumes
 
 
 
 if __name__ == "__main__":
-    
     retrieved = {
-        "resume_12.pdf": [120.4, 122.0, 121.5],
-        "resume_7.pdf": [123.1, 124.2],
-        "resume_23.pdf": [125.0]
+        "python and nlp": [
+            {"filename": "resume_12.txt", "score": 0.22, "text": "Python NLP work"},
+            {"filename": "resume_7.txt", "score": 0.35, "text": "Backend work"},
+        ],
+        "react and sql": [
+            {"filename": "resume_7.txt", "score": 0.20, "text": "React SQL work"},
+            {"filename": "resume_23.txt", "score": 0.55, "text": "Frontend work"},
+        ],
     }
 
     rrf = RRF()
     ranked = rrf.rerank(retrieved)
     print("Final ranked resumes:")
-    for r, score in ranked:
-        print(f"{r} --> RRF score: {score:.4f}")
+    for item in ranked:
+        print(f"{item['filename']} --> RRF score: {item['rrf_score']:.4f}")
