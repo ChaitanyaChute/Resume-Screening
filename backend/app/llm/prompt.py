@@ -1,20 +1,31 @@
-
-def create_prompt(job_description, resume_text, resume_filename):
+def create_prompt(job_description, ranked_documents, top_k=5):
     """
-    Generates a prompt for the LLM to assess a candidate
+    Build the final RAG prompt using job description + top reranked documents.
     """
-    prompt = f"""
-Job Description: {job_description}
+    selected = ranked_documents[:top_k]
+    if not selected:
+        context_block = "No resume context was retrieved."
+    else:
+        parts = []
+        for idx, item in enumerate(selected, start=1):
+            parts.append(
+                f"Document {idx}: {item['filename']}\n"
+                f"RRF Score: {item['rrf_score']:.4f}\n"
+                f"Similarity Score: {item['best_similarity_score']}\n"
+                f"Matched Subqueries: {', '.join(item['query_hits'])}\n"
+                f"Content:\n{item['text']}"
+            )
+        context_block = "\n\n".join(parts)
 
-Candidate Resume ({resume_filename}):
-{resume_text}
-
-Task:
-- Evaluate how well this candidate matches the job description.
-- Give a score out of 10 for suitability.
-- Highlight key skills that match the JD.
-- Give a short summary recommendation (1-2 sentences).
-
-Provide output in a clear format.
-"""
-    return prompt
+    return (
+        "You are an AI recruitment assistant.\n"
+        "Use only the supplied resume context to answer.\n"
+        "If evidence is missing, state that explicitly.\n\n"
+        f"Job Description:\n{job_description}\n\n"
+        f"Resume Context:\n{context_block}\n\n"
+        "Task:\n"
+        "1) Summarize the best-matching candidates.\n"
+        "2) Explain why they match the job description.\n"
+        "3) Mention notable skill gaps.\n"
+        "4) Provide a short recommendation."
+    )
