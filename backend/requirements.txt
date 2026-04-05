@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+sentence-transformers
+faiss-cpu
+streamlit
+pypdf
+python-docx
+openai
+langchain
+langchain-community
+langchain-openai
+langchain-huggingface
+langchain-text-splitters
+tiktoken
+numpy
+datasets
