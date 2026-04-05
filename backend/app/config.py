@@ -4,11 +4,13 @@ EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 PROCESSED_DIR = "data/processed"
 EMBEDDINGS_DIR = "data/embeddings"
 FAISS_INDEX_DIR = "data/faiss_index"
-FAISS_DIM = 384
+LANGCHAIN_FAISS_INDEX_DIR = os.path.join(FAISS_INDEX_DIR, "langchain_index")
 
-OPENAI_API_KEY = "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"
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
 CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
-
 TOP_K = 5
+RRF_K = 60
+MAX_SUBQUERIES = 5
