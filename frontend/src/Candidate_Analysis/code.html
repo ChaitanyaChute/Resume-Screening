@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Candidate Analysis Workspace | ResumeScout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8f9ff",
+                        "tertiary": "#353c4c",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-container": "#c0c7dc",
+                        "on-primary-fixed-variant": "#00513b",
+                        "background": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#27313f",
+                        "surface-tint": "#1b6b51",
+                        "secondary": "#416656",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#bec9c2",
+                        "tertiary-fixed-dim": "#c0c6db",
+                        "surface-bright": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#002115",
+                        "on-secondary-fixed-variant": "#294e3f",
+                        "inverse-primary": "#8bd6b6",
+                        "on-primary-fixed": "#002116",
+                        "on-surface": "#121c2a",
+                        "on-tertiary-fixed-variant": "#404758",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#e6eeff",
+                        "on-primary-container": "#8bd6b7",
+                        "surface-dim": "#d0dbed",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#141b2b",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#004532",
+                        "secondary-fixed-dim": "#a8cfbc",
+                        "outline": "#6f7973",
+                        "on-background": "#121c2a",
+                        "primary-fixed": "#a6f2d1",
+                        "primary-fixed-dim": "#8bd6b6",
+                        "surface-variant": "#d9e3f6",
+                        "on-secondary-container": "#476c5b",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-high": "#dee9fc",
+                        "secondary-fixed": "#c3ecd7",
+                        "tertiary-fixed": "#dce2f7",
+                        "tertiary-container": "#4c5364",
+                        "surface-container-highest": "#d9e3f6",
+                        "primary-container": "#065f46",
+                        "on-surface-variant": "#3f4944",
+                        "secondary-container": "#c3ecd7",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "container-max": "1280px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "xl": "48px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .resume-highlight-match {
+            background-color: #d1fae5; /* Sage/Emerald variant */
+            border-bottom: 2px solid #065f46;
+            color: #004532;
+        }
+        .resume-highlight-gap {
+            background-color: #ffedd5; /* Soft Orange */
+            border-bottom: 2px solid #f97316;
+            color: #9a3412;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bec9c2;
+            border-radius: 10px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Bar (Shared Component) -->
+<header class="w-full top-0 sticky bg-surface border-b border-outline-variant z-50">
+<div class="max-w-container-max mx-auto px-lg flex justify-between items-center h-16">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-3xl">analytics</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">ResumeScout</h1>
+</div>
+<nav class="hidden md:flex gap-lg items-center h-full">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 h-full flex items-center" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 h-full flex items-center" href="#">Upload</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 h-full flex items-center" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1 font-bold h-full flex items-center" href="#">Analysis</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="px-md py-sm bg-secondary-container text-on-secondary-container font-label-md rounded-lg hover:bg-surface-variant transition-all">Sign In</button>
+</div>
+</div>
+</header>
+<main class="flex-1 flex overflow-hidden">
+<!-- Left: PDF Viewer (Resume Content) -->
+<section class="w-1/2 border-r border-outline-variant bg-surface-container-lowest flex flex-col">
+<div class="p-md bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">description</span>
+<span class="font-label-md text-on-surface-variant">J_Doe_Resume_2024.pdf</span>
+</div>
+<div class="flex gap-xs">
+<button class="p-1 hover:bg-surface-variant rounded"><span class="material-symbols-outlined">zoom_in</span></button>
+<button class="p-1 hover:bg-surface-variant rounded"><span class="material-symbols-outlined">zoom_out</span></button>
+<button class="p-1 hover:bg-surface-variant rounded"><span class="material-symbols-outlined">file_download</span></button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-xl custom-scrollbar">
+<div class="max-w-2xl mx-auto glass-panel p-xl shadow-sm min-h-[1000px]">
+<div class="mb-lg border-b border-outline-variant pb-md">
+<h2 class="font-headline-lg text-headline-lg text-primary">Jonathan Doe</h2>
+<p class="text-on-surface-variant font-body-sm">Senior Data Scientist | Quantitative Researcher</p>
+</div>
+<div class="space-y-lg">
+<section>
+<h3 class="font-label-md text-primary uppercase tracking-widest mb-sm">Professional Summary</h3>
+<p class="text-body-md leading-relaxed">
+                                Dedicated researcher with 8+ years of experience in <span class="resume-highlight-match">machine learning architectures</span> and <span class="resume-highlight-match">statistical modeling</span>. Proven track record of deploying robust AI solutions in <span class="resume-highlight-gap">high-frequency trading</span> environments. Seeking to leverage academic rigor in a senior leadership role.
+                            </p>
+</section>
+<section>
+<h3 class="font-label-md text-primary uppercase tracking-widest mb-sm">Experience</h3>
+<div class="space-y-md">
+<div>
+<div class="flex justify-between font-bold text-on-surface">
+<span>Lead AI Architect @ TechNova Systems</span>
+<span class="font-normal text-on-surface-variant">2019 - Present</span>
+</div>
+<p class="mt-xs text-body-sm text-on-surface-variant">
+                                        Developed <span class="resume-highlight-match">NLP pipelines</span> using Transformer architectures that improved processing speed by 40%. Managed a team of 12 <span class="resume-highlight-match">doctoral researchers</span> in the field of <span class="resume-highlight-match">computer vision</span>.
+                                    </p>
+</div>
+<div>
+<div class="flex justify-between font-bold text-on-surface">
+<span>Data Scientist @ Global Finance Labs</span>
+<span class="font-normal text-on-surface-variant">2016 - 2019</span>
+</div>
+<p class="mt-xs text-body-sm text-on-surface-variant">
+                                        Optimized risk assessment models through <span class="resume-highlight-match">Bayesian inference</span>. Collaborated with <span class="resume-highlight-gap">stakeholder management</span> to define KPI structures. 
+                                    </p>
+</div>
+</div>
+</section>
+<section>
+<h3 class="font-label-md text-primary uppercase tracking-widest mb-sm">Skills</h3>
+<div class="flex flex-wrap gap-sm">
+<span class="px-sm py-1 bg-secondary-container text-on-secondary-container rounded font-label-md border border-outline-variant">Python (PyTorch/TF)</span>
+<span class="px-sm py-1 bg-secondary-container text-on-secondary-container rounded font-label-md border border-outline-variant">Cloud Infrastructure</span>
+<span class="px-sm py-1 bg-surface-container-high text-on-surface-variant rounded font-label-md border border-outline-variant">Project Management</span>
+<span class="px-sm py-1 bg-secondary-container text-on-secondary-container rounded font-label-md border border-outline-variant">Advanced Calculus</span>
+</div>
+</section>
+</div>
+</div>
+</div>
+</section>
+<!-- Right: AI Rationalizer Dashboard -->
+<section class="w-1/2 bg-surface-container flex flex-col">
+<div class="p-lg overflow-y-auto flex-1 space-y-lg custom-scrollbar">
+<!-- Match Score Gauge -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<div class="glass-panel p-lg rounded-xl flex flex-col items-center justify-center text-center">
+<div class="relative w-40 h-40">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-outline-variant/30" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary transition-all duration-1000 ease-out" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="35.2" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-display font-bold text-primary">92%</span>
+<span class="text-label-sm text-outline uppercase">Match</span>
+</div>
+</div>
+<h4 class="mt-md font-headline-md text-primary">Exceptional Match</h4>
+<p class="text-body-sm text-on-surface-variant">Aligned with 14/15 core requirements</p>
+</div>
+<div class="glass-panel p-lg rounded-xl space-y-md">
+<h4 class="font-label-md text-primary border-b border-outline-variant pb-2">AI RATIONALIZER</h4>
+<p class="text-body-sm italic text-on-surface-variant">
+                            "Jonathan demonstrates a high degree of technical mastery in ML architectures. His publication history aligns perfectly with our R&amp;D roadmap, though a slight gap in Fintech-specific regulatory compliance was identified."
+                        </p>
+<div class="flex items-center gap-sm text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-label-md">Verified Academic Credentials</span>
+</div>
+</div>
+</div>
+<!-- Detailed Analysis Sections -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Skills Alignment -->
+<div class="glass-panel p-md rounded-xl">
+<div class="flex justify-between items-center mb-md">
+<h5 class="font-headline-md text-body-lg font-bold text-primary">Skills Alignment</h5>
+<span class="text-primary font-bold text-label-md">Strong</span>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center gap-md">
+<span class="w-32 text-label-md text-on-surface-variant">Technical Skill</span>
+<div class="flex-1 h-2 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[95%]"></div>
+</div>
+<span class="text-label-sm w-8">95%</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="w-32 text-label-md text-on-surface-variant">Research Rigor</span>
+<div class="flex-1 h-2 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[88%]"></div>
+</div>
+<span class="text-label-sm w-8">88%</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="w-32 text-label-md text-on-surface-variant">Soft Skills</span>
+<div class="flex-1 h-2 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[72%]"></div>
+</div>
+<span class="text-label-sm w-8">72%</span>
+</div>
+</div>
+</div>
+<!-- Experience Depth -->
+<div class="glass-panel p-md rounded-xl">
+<h5 class="font-headline-md text-body-lg font-bold text-primary mb-md">Experience Depth</h5>
+<div class="border-l-2 border-primary ml-2 pl-4 space-y-md">
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2 h-2 rounded-full bg-primary"></div>
+<p class="font-label-md text-primary">Tenure Index: 4.2 Years</p>
+<p class="text-body-sm text-on-surface-variant">Above average stability in previous roles.</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-2 h-2 rounded-full bg-primary"></div>
+<p class="font-label-md text-primary">Promotion Velocity</p>
+<p class="text-body-sm text-on-surface-variant">Advanced from Senior to Lead in 2.5 years.</p>
+</div>
+</div>
+</div>
+<!-- Education -->
+<div class="glass-panel p-md rounded-xl">
+<h5 class="font-headline-md text-body-lg font-bold text-primary mb-md">Academic Credentials</h5>
+<div class="flex items-center gap-lg">
+<div class="w-16 h-16 bg-surface-container-high rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">school</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Ph.D. in Computational Science</p>
+<p class="text-label-md text-outline">Stanford University, 2016</p>
+<div class="mt-1 inline-flex items-center gap-1 text-[10px] bg-secondary-container px-2 py-0.5 rounded text-on-secondary-container font-bold">
+                                    TOP 1% INSTITUTION
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<footer class="bg-surface border-t border-outline-variant p-md flex items-center justify-between gap-md">
+<div class="flex gap-sm">
+<button class="px-lg py-sm bg-primary text-on-primary rounded font-label-md flex items-center gap-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+                        Shortlist Candidate
+                    </button>
+<button class="px-lg py-sm bg-secondary-container text-on-secondary-container rounded font-label-md flex items-center gap-sm hover:bg-outline-variant/30 active:scale-95 transition-all">
+<span class="material-symbols-outlined">question_answer</span>
+                        Generate Interview Qs
+                    </button>
+</div>
+<button class="px-md py-sm border border-outline text-on-surface-variant rounded font-label-md flex items-center gap-sm hover:bg-error-container hover:text-on-error-container transition-colors">
+<span class="material-symbols-outlined">archive</span>
+                    Archive Record
+                </button>
+</footer>
+</section>
+</main>
+<script>
+        // Micro-interaction for the radial gauge on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const circles = document.querySelectorAll('circle');
+            circles.forEach(circle => {
+                if (circle.classList.contains('text-primary')) {
+                    // Start at offset 440 (0%) and move to 35.2 (92% of 440 is ~404, so remaining is ~35)
+                    circle.style.strokeDashoffset = '35.2';
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload Resume | ResumeScout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f8f9ff",
+                    "tertiary": "#353c4c",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-container": "#c0c7dc",
+                    "on-primary-fixed-variant": "#00513b",
+                    "background": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#27313f",
+                    "surface-tint": "#1b6b51",
+                    "secondary": "#416656",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#bec9c2",
+                    "tertiary-fixed-dim": "#c0c6db",
+                    "surface-bright": "#f8f9ff",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#002115",
+                    "on-secondary-fixed-variant": "#294e3f",
+                    "inverse-primary": "#8bd6b6",
+                    "on-primary-fixed": "#002116",
+                    "on-surface": "#121c2a",
+                    "on-tertiary-fixed-variant": "#404758",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#e6eeff",
+                    "on-primary-container": "#8bd6b7",
+                    "surface-dim": "#d0dbed",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#141b2b",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#004532",
+                    "secondary-fixed-dim": "#a8cfbc",
+                    "outline": "#6f7973",
+                    "on-background": "#121c2a",
+                    "primary-fixed": "#a6f2d1",
+                    "primary-fixed-dim": "#8bd6b6",
+                    "surface-variant": "#d9e3f6",
+                    "on-secondary-container": "#476c5b",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-container-high": "#dee9fc",
+                    "secondary-fixed": "#c3ecd7",
+                    "tertiary-fixed": "#dce2f7",
+                    "tertiary-container": "#4c5364",
+                    "surface-container-highest": "#d9e3f6",
+                    "primary-container": "#065f46",
+                    "on-surface-variant": "#3f4944",
+                    "secondary-container": "#c3ecd7",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "lg": "24px",
+                    "base": "4px",
+                    "container-max": "1280px",
+                    "md": "16px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "xl": "48px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .drag-over {
+            @apply border-primary bg-secondary-container/30;
+        }
+        .academic-border {
+            border: 1px solid #e2e8f0;
+        }
+        .shadow-academic {
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-on-surface">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant">
+<div class="max-w-container-max mx-auto px-lg flex justify-between items-center h-16">
+<div class="flex items-center gap-xl">
+<span class="text-headline-md font-headline-md font-bold text-primary">ResumeScout</span>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Home</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1 font-bold transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Upload</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Analysis</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md hover:bg-primary-container transition-all active:scale-95">Sign In</button>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center py-xl px-lg">
+<div class="max-w-[800px] w-full space-y-lg">
+<!-- Header Section -->
+<div class="text-center space-y-sm mb-lg">
+<h1 class="font-headline-lg text-headline-lg text-primary">Submit Document for Analysis</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Standardized academic screening for career progression and institutional review.</p>
+</div>
+<!-- Main Upload Container (Asymmetric Layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Central Drag & Drop Area -->
+<div class="lg:col-span-8">
+<div class="relative h-[420px] bg-white academic-border rounded-xl flex flex-col items-center justify-center p-xl transition-all duration-300 shadow-academic group cursor-pointer hover:border-primary-fixed-variant" id="drop-zone">
+<div class="absolute inset-0 border-2 border-dashed border-outline-variant rounded-xl m-sm pointer-events-none group-hover:border-primary"></div>
+<div class="z-10 text-center space-y-md">
+<div class="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mx-auto mb-md">
+<span class="material-symbols-outlined text-primary text-[32px]">upload_file</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Drag &amp; Drop Resume</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Drop your file anywhere to begin the scan</p>
+</div>
+<div class="pt-md">
+<span class="px-md py-sm bg-surface-container rounded-lg border border-outline-variant font-label-md text-label-md text-primary">SELECT FROM BROWSER</span>
+</div>
+</div>
+<!-- Technical Requirements -->
+<div class="absolute bottom-lg left-0 right-0 text-center">
+<div class="inline-flex items-center gap-md font-label-sm text-label-sm text-outline px-lg">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">check_circle</span> PDF FORMAT ONLY</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">check_circle</span> MAX 10MB</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Upload Paths -->
+<div class="lg:col-span-4 flex flex-col gap-lg">
+<!-- Local Card -->
+<div class="bg-white academic-border rounded-xl p-lg shadow-academic flex flex-col h-1/2 hover:border-primary transition-colors cursor-pointer group active:scale-[0.98]">
+<div class="mb-auto">
+<span class="material-symbols-outlined text-primary mb-sm">computer</span>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-xs">Local Drive</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Import documents directly from your workstation.</p>
+</div>
+<button class="w-full mt-lg py-sm bg-secondary-container text-on-secondary-container rounded-lg font-label-md text-label-md group-hover:bg-primary group-hover:text-white transition-all">
+                            Browse Local
+                        </button>
+</div>
+<!-- Cloud Card -->
+<div class="bg-white academic-border rounded-xl p-lg shadow-academic flex flex-col h-1/2 hover:border-primary transition-colors cursor-pointer group active:scale-[0.98]">
+<div class="mb-auto">
+<div class="flex items-center gap-sm mb-sm">
+<span class="material-symbols-outlined text-primary">cloud_upload</span>
+</div>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-xs">Google Drive</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Securely connect to your cloud storage repository.</p>
+</div>
+<button class="w-full mt-lg py-sm border border-outline-variant text-on-surface rounded-lg font-label-md text-label-md group-hover:border-primary transition-all flex items-center justify-center gap-sm">
+                            Connect Drive
+                        </button>
+</div>
+</div>
+</div>
+<!-- Guidelines / Disclaimer -->
+<div class="bg-surface-container-low academic-border p-md rounded-lg flex gap-md items-start">
+<span class="material-symbols-outlined text-primary text-[20px] mt-xs">info</span>
+<div class="space-y-xs">
+<p class="font-label-md text-label-md text-primary uppercase tracking-wider">Privacy &amp; Processing</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">By uploading, you agree to the Institutional Data Processing agreement. Files are parsed for lexical density and structural integrity. All personal data is handled under ISO/IEC 27001 standards.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container-high border-t border-outline-variant">
+<div class="max-w-container-max mx-auto py-xl px-lg grid grid-cols-1 md:grid-cols-2 gap-md items-center">
+<div class="space-y-sm">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">ResumeScout</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 ResumeScout. Institutional Precision in Talent Acquisition.</p>
+</div>
+<div class="flex md:justify-end gap-lg">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors hover:underline underline-offset-4" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors hover:underline underline-offset-4" href="#">API Documentation</a>
+</div>
+</div>
+</footer>
+<!-- Micro-interactions Script -->
+<script>
+        const dropZone = document.getElementById('drop-zone');
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.add('drag-over');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.remove('drag-over');
+            }, false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                console.log('File detected:', files[0].name);
+                // In a real app, file handling logic would go here
+                alert('Academic screening initiated for: ' + files[0].name);
+            }
+        });
+
+        // Add active states to navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                document.querySelectorAll('nav a').forEach(l => {
+                    l.classList.remove('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+                    l.classList.add('text-on-surface-variant');
+                });
+                e.target.classList.add('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+                e.target.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

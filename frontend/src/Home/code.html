@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ResumeScout | Intelligent Academic Screening</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface": "#f8f9ff",
+                "tertiary": "#353c4c",
+                "surface-container-low": "#eff4ff",
+                "on-tertiary-container": "#c0c7dc",
+                "on-primary-fixed-variant": "#00513b",
+                "background": "#f8f9ff",
+                "on-error-container": "#93000a",
+                "inverse-surface": "#27313f",
+                "surface-tint": "#1b6b51",
+                "secondary": "#416656",
+                "error": "#ba1a1a",
+                "outline-variant": "#bec9c2",
+                "tertiary-fixed-dim": "#c0c6db",
+                "surface-bright": "#f8f9ff",
+                "on-error": "#ffffff",
+                "on-secondary-fixed": "#002115",
+                "on-secondary-fixed-variant": "#294e3f",
+                "inverse-primary": "#8bd6b6",
+                "on-primary-fixed": "#002116",
+                "on-surface": "#121c2a",
+                "on-tertiary-fixed-variant": "#404758",
+                "on-primary": "#ffffff",
+                "surface-container": "#e6eeff",
+                "on-primary-container": "#8bd6b7",
+                "surface-dim": "#d0dbed",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#141b2b",
+                "on-tertiary": "#ffffff",
+                "primary": "#004532",
+                "secondary-fixed-dim": "#a8cfbc",
+                "outline": "#6f7973",
+                "on-background": "#121c2a",
+                "primary-fixed": "#a6f2d1",
+                "primary-fixed-dim": "#8bd6b6",
+                "surface-variant": "#d9e3f6",
+                "on-secondary-container": "#476c5b",
+                "on-secondary": "#ffffff",
+                "inverse-on-surface": "#eaf1ff",
+                "surface-container-high": "#dee9fc",
+                "secondary-fixed": "#c3ecd7",
+                "tertiary-fixed": "#dce2f7",
+                "tertiary-container": "#4c5364",
+                "surface-container-highest": "#d9e3f6",
+                "primary-container": "#065f46",
+                "on-surface-variant": "#3f4944",
+                "secondary-container": "#c3ecd7",
+                "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "sm": "8px",
+                "lg": "24px",
+                "base": "4px",
+                "container-max": "1280px",
+                "md": "16px",
+                "gutter": "24px",
+                "xs": "4px",
+                "xl": "48px"
+            },
+            "fontFamily": {
+                "body-sm": ["Inter"],
+                "headline-md": ["Inter"],
+                "body-lg": ["Inter"],
+                "headline-lg": ["Inter"],
+                "label-sm": ["Inter"],
+                "body-md": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "display": ["Inter"],
+                "label-md": ["Inter"]
+            },
+            "fontSize": {
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .academic-grid {
+            background-image: radial-gradient(circle, #065f46 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.05;
+        }
+        .hover-lift {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-surface dark:bg-surface-container-low border-b border-outline-variant dark:border-outline flat no shadows">
+<nav class="max-w-container-max mx-auto px-lg flex justify-between items-center h-16">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">ResumeScout</span>
+</div>
+<div class="hidden md:flex items-center gap-lg font-body-md text-body-md">
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 font-bold cursor-pointer active:opacity-80" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:bg-secondary-container/20 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Upload</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:bg-secondary-container/20 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Dashboard</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:bg-secondary-container/20 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Analysis</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="px-md py-sm rounded bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors duration-200">Sign In</button>
+</div>
+</nav>
+</header>
+<main class="relative">
+<!-- Background Decoration -->
+<div class="absolute inset-0 academic-grid pointer-events-none"></div>
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-lg pt-xl pb-32 grid grid-cols-1 lg:grid-cols-2 gap-xl items-center relative overflow-hidden">
+<div class="z-10">
+<div class="inline-flex items-center gap-xs px-sm py-1 bg-secondary-container text-on-secondary-container rounded-lg mb-md border border-outline-variant">
+<span class="material-symbols-outlined text-[16px]">school</span>
+<span class="font-label-md text-label-md">ACADEMIC RESEARCH ENGINE</span>
+</div>
+<h1 class="font-display text-display text-primary leading-tight mb-md">
+                    Intelligent Resume Screening for the <span class="text-on-secondary-container italic">Modern Academic.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-lg">
+                    A student-led engine for high-precision candidate ranking. Built on the principles of scholarly rigor and algorithmic transparency.
+                </p>
+<div class="flex flex-wrap gap-md">
+<button class="bg-primary-container text-on-primary px-lg py-md rounded font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center gap-sm">
+                        Start Free Scan <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border border-outline bg-surface text-on-surface px-lg py-md rounded font-label-md text-label-md hover:bg-surface-container transition-colors">
+                        View Methodology
+                    </button>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-3 gap-md mt-xl border-t border-outline-variant pt-lg">
+<div>
+<p class="font-display text-headline-md text-primary">98%</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Accuracy</p>
+</div>
+<div>
+<p class="font-display text-headline-md text-primary">0.4s</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Latency</p>
+</div>
+<div>
+<p class="font-display text-headline-md text-primary">10k+</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Tokens/Doc</p>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary-container/10 rounded-xl blur-2xl group-hover:bg-primary-container/20 transition-all duration-500"></div>
+<div class="relative bg-white border border-outline-variant rounded-xl p-md shadow-sm overflow-hidden aspect-[4/3] flex items-center justify-center">
+<img alt="A high-fidelity, professional photograph of a modern, bright academic research library or university study hall. Large windows with natural light, rows of bookshelves, and clean minimalist architecture. The shot should feel grounded and authentic, like a high-end architectural or education stock photo. No surreal AI lighting or digital illustrations. Soft shadows, realistic textures of stone, glass, and wood. Subtle emerald green accents in the environment. Shallow depth of field." class="w-full h-full object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkytvq-sJSTnBB-5GGANJ0-AlRwYyUUsyNHzNnbgw72mkjbATSJMqUj2yUHBEgvVkbgXdvWE1XTqndPmcoiFOS_cwgCIHyCN0tPvgjRBFSpcgMYO0aEEymMmIyd49lY-AzK7pyQQmiIR28RLrom0xu3w-3Hdg7793LsnZywgLMmwLzEmU6ftyyDnS-nPRGLc5xH20e4sDhBcts6MdR9IzvEK7mZdMm-QdBVIuFp0s3lYKMqzqul5PF8Q"/>
+<!-- Overlay Micro-Interactions -->
+<div class="absolute bottom-md right-md bg-surface border border-outline-variant p-sm rounded-lg shadow-lg flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-md text-label-md">System Online: Analyzing documents...</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Bento Grid -->
+<section class="bg-surface-container-low py-xl">
+<div class="max-w-container-max mx-auto px-lg">
+<div class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-xs">Engineered for Scholarly Precision</h2>
+<p class="text-on-surface-variant font-body-md text-body-md max-w-2xl">
+                        Our platform bypasses generic screening tropes in favor of deep structural analysis, ensuring no academic nuance is lost.
+                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Automated Parsing -->
+<div class="col-span-1 md:col-span-2 bg-white border border-outline-variant p-lg rounded-xl hover-lift flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary text-[32px] mb-md">account_tree</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Automated Semantic Parsing</h3>
+<p class="text-on-surface-variant font-body-md text-body-md max-w-md">
+                                Extract complex research hierarchies, publication histories, and cross-disciplinary skill sets with zero manual intervention.
+                            </p>
+</div>
+<div class="mt-xl flex items-end justify-between">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">description</span>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+</div>
+</div>
+<span class="text-primary font-label-md text-label-md flex items-center gap-xs">Deep Analysis <span class="material-symbols-outlined">trending_flat</span></span>
+</div>
+</div>
+<!-- Smart Ranking -->
+<div class="bg-primary-container text-on-primary p-lg rounded-xl hover-lift">
+<span class="material-symbols-outlined text-on-primary-container text-[32px] mb-md">leaderboard</span>
+<h3 class="font-headline-md text-headline-md mb-sm">Smart Ranking</h3>
+<p class="opacity-90 font-body-md text-body-md mb-lg">
+                            Context-aware ranking algorithms that understand the difference between industry experience and academic contribution.
+                        </p>
+<div class="bg-white/10 rounded-lg p-sm border border-white/20">
+<div class="flex justify-between items-center mb-xs">
+<span class="text-label-sm font-label-sm opacity-80 uppercase">Candidate A</span>
+<span class="text-label-sm font-label-sm bg-on-primary-container text-primary px-1 rounded">Rank 1</span>
+</div>
+<div class="w-full h-1 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-white w-4/5"></div>
+</div>
+</div>
+</div>
+<!-- Instant Feedback -->
+<div class="bg-white border border-outline-variant p-lg rounded-xl hover-lift">
+<span class="material-symbols-outlined text-primary text-[32px] mb-md">bolt</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Instant Feedback</h3>
+<p class="text-on-surface-variant font-body-md text-body-md mb-lg">
+                            Receive detailed reports on candidate suitability within milliseconds of document upload.
+                        </p>
+<div class="space-y-sm">
+<div class="flex items-center gap-sm text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">check_circle</span>
+                                Relevance Score: 94%
+                            </div>
+<div class="flex items-center gap-sm text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">check_circle</span>
+                                Publication Match: High
+                            </div>
+</div>
+</div>
+<!-- Additional Grid Content -->
+<div class="bg-secondary-container/30 border border-outline-variant p-lg rounded-xl hover-lift flex items-center justify-center">
+<div class="text-center">
+<p class="font-headline-md text-headline-md text-primary mb-xs">24/7</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase">Global Uptime</p>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-lg rounded-xl hover-lift flex items-center justify-center">
+<div class="text-center">
+<p class="font-headline-md text-headline-md text-primary mb-xs">AES-256</p>
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase">Encrypted Privacy</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="max-w-container-max mx-auto px-lg py-xl">
+<div class="bg-primary-container rounded-xl overflow-hidden relative">
+<div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/graphy.png')]"></div>
+<div class="relative z-10 px-lg py-xl text-center">
+<h2 class="font-display text-headline-lg text-on-primary mb-md">Ready to optimize your screening process?</h2>
+<p class="text-on-primary-container font-body-lg text-body-lg max-w-xl mx-auto mb-lg">
+                        Join over 50 leading institutions using ResumeScout to find the next generation of academic talent.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-md justify-center">
+<button class="bg-white text-primary px-lg py-md rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors">
+                            Get Institutional Access
+                        </button>
+<button class="border border-white/30 text-on-primary px-lg py-md rounded-lg font-label-md text-label-md hover:bg-white/10 transition-colors">
+                            Speak with Research Team
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container-high dark:bg-tertiary-container border-t border-outline-variant dark:border-outline flat no shadows">
+<div class="max-w-container-max mx-auto py-xl px-lg grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-md">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">ResumeScout</span>
+<p class="text-on-surface-variant dark:text-on-tertiary-container font-body-sm text-body-sm max-w-sm">
+                    © 2024 ResumeScout. Institutional Precision in Talent Acquisition. A student-led initiative focused on algorithmic fairness and academic excellence.
+                </p>
+</div>
+<div class="flex flex-col md:items-end gap-md">
+<div class="flex flex-wrap gap-lg">
+<a class="text-on-surface-variant dark:text-on-tertiary-container font-body-sm text-body-sm hover:text-primary dark:hover:text-primary-fixed-dim underline underline-offset-4 transition-opacity" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container font-body-sm text-body-sm hover:text-primary dark:hover:text-primary-fixed-dim underline underline-offset-4 transition-opacity" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container font-body-sm text-body-sm hover:text-primary dark:hover:text-primary-fixed-dim underline underline-offset-4 transition-opacity" href="#">API Documentation</a>
+</div>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">terminal</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">database</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">security</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for hero image hover
+        const heroImage = document.querySelector('img[data-alt]');
+        if (heroImage) {
+            heroImage.parentElement.addEventListener('mousemove', (e) => {
+                const { left, top, width, height } = heroImage.getBoundingClientRect();
+                const x = (e.clientX - left) / width - 0.5;
+                const y = (e.clientY - top) / height - 0.5;
+                heroImage.style.transform = `scale(1.05) translate(${x * 10}px, ${y * 10}px)`;
+            });
+            heroImage.parentElement.addEventListener('mouseleave', () => {
+                heroImage.style.transform = `scale(1) translate(0, 0)`;
+                heroImage.style.transition = 'transform 0.5s ease-out';
+            });
+            heroImage.parentElement.addEventListener('mouseenter', () => {
+                heroImage.style.transition = 'none';
+            });
+        }
+    </script>
+</body></html>
